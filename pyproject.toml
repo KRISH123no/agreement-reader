@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fineprint"
+version = "0.1.0"
+description = "What did I actually agree to? Finds the clauses that cost money in a rental agreement or a loan sanction letter, quotes each one with its page, and says so when the document is silent."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Krish Saxena" }]
+keywords = ["contracts", "rental-agreement", "loan", "extraction", "grounding"]
+dependencies = ["grounded @ git+https://github.com/KRISH123no/grounded.git"]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+fineprint = "fineprint.cli:main"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["fineprint"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

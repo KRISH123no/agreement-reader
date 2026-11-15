@@ -1,0 +1,35 @@
+{
+  "note": "Two specimens that lenders publish themselves. The files are not in the repository; download them into evaluation/private/ from the URLs below. Labels are from reading each document by hand on 15 November 2026.",
+  "documents": [
+    {
+      "file": "evaluation/private/DigitalSanctionLetter.pdf",
+      "url": "https://www.bajajhousingfinance.in/documents/37350/54864/DigitalSanctionLetter.pdf",
+      "what": "Bajaj Housing Finance, digital sanction letter specimen with dummy customer details",
+      "kind": "loan",
+      "expect": {
+        "amount": {"kind": "money", "amount": 5000000},
+        "rate": {"kind": "percent", "amount": 8.3},
+        "tenure": {"kind": "duration", "amount": 300},
+        "emi": "silent",
+        "processing_fee": {"kind": "percent", "amount": 0.25},
+        "prepayment": {"kind": "nil", "amount": 0},
+        "penal": {"kind": "percent", "amount": 2}
+      }
+    },
+    {
+      "file": "evaluation/private/sanction-letter-english.pdf",
+      "url": "https://grihumhousing.com/pdf/sanction-letter/sanction-letter-english.pdf",
+      "what": "Grihum Housing Finance, blank sanction letter form: every field is empty",
+      "kind": "loan",
+      "expect": {
+        "amount": "silent",
+        "rate": "silent",
+        "tenure": "silent",
+        "emi": "silent",
+        "processing_fee": "silent",
+        "prepayment": "silent",
+        "penal": "silent"
+      }
+    }
+  ]
+}

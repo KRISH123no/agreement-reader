@@ -1,0 +1,59 @@
+{
+  "note": "Labels for the documents in tests/documents. I wrote both the documents and the labels; this is a test suite, not a measurement.",
+  "documents": [
+    {
+      "file": "tests/documents/rental-legalese.txt",
+      "kind": "rental",
+      "expect": {
+        "rent": {"kind": "money", "amount": 28000},
+        "deposit": {"kind": "money", "amount": 150000},
+        "lock_in": {"kind": "duration", "amount": 6},
+        "notice": {"kind": "duration", "amount": 2},
+        "escalation": {"kind": "percent", "amount": 8},
+        "term": {"kind": "duration", "amount": 11},
+        "late_fee": {"kind": "percent", "amount": 18},
+        "maintenance": {"kind": "money", "amount": 3500}
+      }
+    },
+    {
+      "file": "tests/documents/rental-plain.txt",
+      "kind": "rental",
+      "expect": {
+        "rent": {"kind": "money", "amount": 22500, "or": 22000},
+        "deposit": {"kind": "money", "amount": 66000},
+        "lock_in": "silent",
+        "notice": {"kind": "duration", "amount": 1},
+        "escalation": {"kind": "percent", "amount": 5},
+        "term": {"kind": "duration", "amount": 24},
+        "late_fee": "silent",
+        "maintenance": "silent"
+      }
+    },
+    {
+      "file": "tests/documents/loan-table.txt",
+      "kind": "loan",
+      "expect": {
+        "amount": {"kind": "money", "amount": 4500000},
+        "rate": {"kind": "percent", "amount": 8.75},
+        "tenure": {"kind": "duration", "amount": 240},
+        "emi": {"kind": "money", "amount": 39767},
+        "processing_fee": {"kind": "money", "amount": 11800},
+        "prepayment": {"kind": "nil", "amount": 0},
+        "penal": {"kind": "percent", "amount": 2}
+      }
+    },
+    {
+      "file": "tests/documents/loan-prose.txt",
+      "kind": "loan",
+      "expect": {
+        "amount": {"kind": "money", "amount": 600000},
+        "rate": {"kind": "percent", "amount": 12.5},
+        "tenure": {"kind": "duration", "amount": 48},
+        "emi": {"kind": "money", "amount": 15230},
+        "processing_fee": {"kind": "percent", "amount": 1.5},
+        "prepayment": {"kind": "percent", "amount": 4},
+        "penal": {"kind": "percent", "amount": 24}
+      }
+    }
+  ]
+}
