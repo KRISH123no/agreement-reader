@@ -1,6 +1,6 @@
-# fineprint
+# agreement-reader
 
-[![CI](https://github.com/KRISH123no/fineprint/actions/workflows/ci.yml/badge.svg)](https://github.com/KRISH123no/fineprint/actions/workflows/ci.yml)
+[![CI](https://github.com/KRISH123no/agreement-reader/actions/workflows/ci.yml/badge.svg)](https://github.com/KRISH123no/agreement-reader/actions/workflows/ci.yml)
 
 **What did I actually agree to?** Reads a rental agreement or a loan sanction letter and pulls
 out the clauses that cost money. Each one comes with the sentence it is in and the page. When the
@@ -97,7 +97,7 @@ else. There is a test for exactly that sentence.
 A figure is reported only when two separate pieces of code read it the same way. The patterns
 in [`values.py`](fineprint/values.py) know how agreements write numbers — `Rs. 1,50,000/-
 (Rupees One Lakh Fifty Thousand only)`, `11 (eleven) months`, `48 equated monthly instalments`.
-Then [`grounded`](https://github.com/KRISH123no/grounded), which has its own number parser,
+Then [`grounded`](https://github.com/KRISH123no/fact-checker), which has its own number parser,
 written for a different job and sharing no code with this one, is asked to find the same
 quantity of the same thing in the same passage. If it cannot, the answer drops to *unclear* and
 you get the sentence instead of a figure.
@@ -164,7 +164,7 @@ needs, and it needs someone's real paperwork, not more code.
 ## Run it
 
 ```bash
-pip install "fineprint[pdf] @ git+https://github.com/KRISH123no/fineprint.git"
+pip install "fineprint[pdf] @ git+https://github.com/KRISH123no/agreement-reader.git"
 
 fineprint read agreement.pdf
 fineprint read sanction-letter.pdf --json
@@ -174,7 +174,7 @@ fineprint check agreement.pdf "The deposit is returned within 30 days."
 To work on it:
 
 ```bash
-git clone https://github.com/KRISH123no/fineprint && cd fineprint
+git clone https://github.com/KRISH123no/agreement-reader && cd agreement-reader
 pip install -e ".[dev,pdf]"
 pytest
 ruff check .

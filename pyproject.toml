@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Krish Saxena" }]
 keywords = ["contracts", "rental-agreement", "loan", "extraction", "grounding"]
-dependencies = ["grounded @ git+https://github.com/KRISH123no/grounded.git"]
+dependencies = ["grounded @ git+https://github.com/KRISH123no/fact-checker.git"]
 
 [project.optional-dependencies]
 pdf = ["pypdf>=4.0"]
